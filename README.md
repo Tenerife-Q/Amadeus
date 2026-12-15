@@ -206,6 +206,11 @@ Three optional packs are imported at runtime from iOS Files — any combination 
 ## Gallery / 图集
 
 <figure>
+  <img src="assets/img/steinsgate-kurisu-amadeus.jpg" alt="Kurisu lying beside the Amadeus phone" width="100%">
+  <figcaption>Kurisu and the Amadeus phone — Steins;Gate, © MAGES./Nitroplus.</figcaption>
+</figure>
+
+<figure>
   <img src="assets/img/steinsgate-cast.jpg" alt="Steins;Gate cast" width="100%">
   <figcaption>The lab members — 命运石之门 / Steins;Gate, © MAGES./Nitroplus.</figcaption>
 </figure>
