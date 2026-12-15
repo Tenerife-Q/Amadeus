@@ -203,6 +203,27 @@ Three optional packs are imported at runtime from iOS Files — any combination 
 
 ---
 
+## Gallery / 图集
+
+<figure>
+  <img src="assets/img/steinsgate-cast.jpg" alt="Steins;Gate cast" width="100%">
+  <figcaption>The lab members — 命运石之门 / Steins;Gate, © MAGES./Nitroplus.</figcaption>
+</figure>
+
+<figure>
+  <img src="assets/img/steinsgate-reunion.jpg" alt="Steins;Gate reunion scene" width="100%">
+  <figcaption>Reunion scene — Steins;Gate, © MAGES./Nitroplus.</figcaption>
+</figure>
+
+<figure>
+  <img src="assets/img/steinsgate-mayuri.jpg" alt="Mayuri" width="100%">
+  <figcaption>Mayuri — Steins;Gate, © MAGES./Nitroplus.</figcaption>
+</figure>
+
+> These images are official promotional artwork and are included **for display/reference only**. All rights belong to MAGES./Nitroplus. This project is a non-commercial fan project.
+
+---
+
 ## Repository layout
 
 ```
