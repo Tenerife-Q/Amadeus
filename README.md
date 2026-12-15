@@ -6,7 +6,6 @@
 
 ---
 
-## 🇬🇧 English
 
 ### Highlights
 
@@ -27,11 +26,10 @@ Most "Amadeus" fan projects run in a web page or require a desktop/cloud LLM and
 
 ---
 
-## 🇨🇳 中文
 
 ### 项目亮点
 
-- **在 macOS 上编译，直接部署到 iPhone** —— 与大多数在浏览器或桌面运行的 Amadeus 项目不同，本工程用 Xcode 编译出原生 iOS App，并安装到你真实的 iPhone 17 上。角色体验（语音、记忆、舞台）全部在端侧运行。
+- **在 macOS 上编译，直接部署到 iPhone** —— 与大多数在浏览器或桌面运行的 Amadeus 项目不同，本工程用 Xcode 编译出原生 iOS App，并安装到你的 iPhone  上。角色体验（语音、记忆、舞台）全部在端侧运行。
 - **正宗红莉栖声线，本地生成** —— 端侧 Core ML 的 GPT-SoVITS 引擎（BigVGAN 声码器）**在 iPhone 上本地合成**红莉栖的日语语音（A19 / Apple Silicon 神经网络引擎）。语音包在运行时导入——无需云端 TTS，无需联网语音请求。
 - **符合角色的人格** —— 内置红莉栖人格（SOUL），配合 BYO-LLM 聊天运行时（OpenAI/Anthropic/Gemini 兼容），让红莉栖用她傲娇的语气思考与回复。
 - **本地角色记忆（RAG）** —— 混合稠密（intfloat/multilingual-e5-small Core ML）+ BM25 检索《命运石之门》知识，受导入的 RAG 知识包门控。
@@ -48,7 +46,7 @@ Most "Amadeus" fan projects run in a web page or require a desktop/cloud LLM and
 
 ---
 
-## 🔨 Build (macOS → iPhone)
+##  Build (macOS → iPhone)
 
 > Prerequisites: macOS, Xcode 26.6+ (iOS 26.5 SDK), Apple ID for signing.
 
@@ -129,11 +127,11 @@ gsv-apple export \
 
 3. Transfer the `.gsvbundle` to iOS Files and import it in **Settings → Amadeus → 语音包**.
 
-> ⚠️ The voice-pack files are **not distributed** in this repository (they are fan-made / large). Obtain them separately.
+>  The voice-pack files are **not distributed** in this repository (they are fan-made / large). Obtain them separately.
 
 ---
 
-## 🎭 Resource packs (hot-import, no rebuild)
+## Resource packs (hot-import, no rebuild)
 
 Three optional packs are imported at runtime from iOS Files — any combination works (no errors for missing packs):
 
@@ -145,7 +143,7 @@ Three optional packs are imported at runtime from iOS Files — any combination 
 
 ---
 
-## 🔧 Known limitations / next steps
+##  Known limitations / next steps
 
 - **Real-time subtitles**: the AI replies in Japanese (voice) while the visible text is the model's Chinese reply. A future improvement is to render a live *translation* of the spoken Japanese above the Live2D stage (requires a SwiftUI change + rebuild).
 - **Live2D expression richness**: the currently available Kurisu model exposes only a single `Idle` motion and lacks facial deformer coverage, so the stage can blink/talk/breathe but cannot yet show anger/shy/surprise. A richer Cubism 4 model with `.exp3.json` expressions would be needed.
@@ -153,7 +151,7 @@ Three optional packs are imported at runtime from iOS Files — any combination 
 
 ---
 
-## 🧩 Repository layout
+##  Repository layout
 
 ```
 amadeus-ios/
@@ -167,7 +165,7 @@ amadeus-ios/
 
 ---
 
-## 📄 License
+##  License
 
 GPL-3.0 (see [LICENSE](LICENSE)). Character rights belong to MAGES./Nitroplus. The Live2D model and voice assets are fan-made; for personal learning only, no commercial use.
 
