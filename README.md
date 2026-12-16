@@ -1,6 +1,6 @@
 # Amadeus for iPhone
 
-> **Amadeus** — a Makise Kurisu (牧濑红莉栖) AI assistant from *Steins;Gate 0*, compiled from macOS and deployed directly to your iPhone 17.
+> **Amadeus** — a Makise Kurisu (牧濑红莉栖) AI assistant from *Steins;Gate 0*, compiled from macOS and deployed directly to your iPhone.
 >
 > **A GPL-3.0 fork of [OpenMinis](https://github.com/OpenMinis/OpenMinis) (v1.15)** with an on-device Kurisu voice, character memory retrieval (RAG), and an optional Live2D stage.
 
@@ -24,7 +24,7 @@
 ### Hardware / 硬件
 
 - **Build host**: Apple Silicon Mac (M1 or newer, **M-series**). Intel is unsupported — the Core ML export and the `ish` sandbox rely on the arm64 toolchain.
-- **Device**: iPhone 17 / A19 or newer for smooth on-device Core ML speech. Anything arm64 with enough RAM works, but slower chips may lag on TTS synthesis.
+- **Device**: any A-series/M-series arm64 iPhone (A17 or newer recommended for smooth on-device Core ML speech). Anything arm64 with enough RAM works, but slower chips may lag on TTS synthesis.
 - **RAM**: 16 GB+ recommended on the Mac (the native deps compile is memory-hungry). 8 GB iPhone is fine for inference but watch the RAG/Live2D packs.
 
 ### Dependencies / 依赖
@@ -44,7 +44,7 @@
 
 - **Voice (GPT-SoVITS)**: `gsv-vits` family, **v2Pro** variant (Kurisu `v2Pro` GPT `.ckpt` + SoVITS `.pth`). Exported to Core ML via `gsv-apple`.
 - **RAG**: `intfloat/multilingual-e5-small` (FP32 Core ML) + BM25 hybrid.
-- **Live2D**: Cubism **4** model + `live2dcubismcore.min.js`.
+- **Live2D**: Cubism **4** model (with `.exp3.json` expressions and `.motion3.json` motions) + `live2dcubismcore.min.js`. A fully-featured Kurisu model with 10 expressions (anger/joy/shy/sorrow/surprise/smile) and 20 motions (pose/random/emotion) is available.
 - **OpenJTalk** Japanese dict (for the voice front-end).
 
 ### Signing / 签名
@@ -193,12 +193,23 @@ Three optional packs are imported at runtime from iOS Files — any combination 
 | RAG (`AmadeusRAG-*`) | Settings → RAG → RAG 知识包 | Enables local character memory |
 | Live2D (`live2dcubismcore.min.js` + `model/`) | Settings → Amadeus → Live2D 角色包 | Enables the Live2D stage |
 
+### Obtaining a fully-featured Live2D model
+
+A Kurisu Cubism 4 model with **10 expressions** and **20 motions** (anger / joy / shy / sorrow / surprise / smile, plus pose and random gestures) can be obtained from an open-source mobile Amadeus project, then imported into this app as a Live2D pack:
+
+1. Download the release APK from **`kirina77/Amadeus-mobile`** (Android project; the model asset is bundled inside the APK).
+2. Unpack the APK (it is a ZIP): `unzip amadeus-clean-Ver2.0.apk`.
+3. The Live2D model lives at `assets/live2d/kurisu/` — copy the whole `model/` (with `*.moc3`, `*.model3.json`, `Expressions/*.exp3.json`, `Motions/*.motion3.json`) plus `live2dcubismcore.min.js` into a pack folder.
+4. Import that folder in **Settings → Amadeus → Live2D 角色包**.
+
+> The model asset is fan-made and owned by its original creator; for personal learning only, no commercial use. We do not redistribute it here.
+
 ---
 
 ## Known limitations / next steps
 
 - **Real-time subtitles**: the AI replies in Japanese (voice) while the visible text is the model's Chinese reply. A future improvement is to render a live *translation* of the spoken Japanese above the Live2D stage (requires a SwiftUI change + rebuild).
-- **Live2D expression richness**: the currently available Kurisu model exposes only a single `Idle` motion and lacks facial deformer coverage, so the stage can blink/talk/breathe but cannot yet show anger/shy/surprise. A richer Cubism 4 model with `.exp3.json` expressions would be needed.
+- **Live2D expression richness**: the Kurisu model now ships 10 expressions (anger/joy/shy/sorrow/surprise/smile) and 20 motions, so the stage can show emotions and gestures — not just idle. The remaining polish is *smooth transition* between expressions (the current model jumps between states rather than blending), which would need a richer deformer/expression-blend setup. A live *translation* of the spoken Japanese above the Live2D stage is also planned.
 - **Apple signing**: the free Personal Team profile expires frequently (≈7 days); reinstall via Xcode (Run) and re-trust the certificate. A paid Apple Developer account (1-year) avoids this.
 
 ---
